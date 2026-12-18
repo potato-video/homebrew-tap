@@ -6,9 +6,8 @@ media server for your own movie and TV collection.
 ```bash
 brew tap potato-video/tap
 brew install potato-video/tap/mvd
-mkdir -p ~/.config/mvd
-mvd setup config > ~/.config/mvd/config.toml   # then set video_dir and your TMDB key
-brew services start mvd
+mvd init                  # where your videos are, and a TMDB key
+brew services start mvd   # start it, now and at login
 ```
 
 It builds mvd from source, with the website and uploads, like the release
@@ -29,8 +28,8 @@ have yet, so without it they're refused as invalid.
   (`brew install ffmpeg`)
 - `--with-all`: all three, like `make PRESET=full`
 
-`brew reinstall` with other options changes them; `brew upgrade` keeps them. Its log is `$(brew --prefix)/var/log/mvd.log`. `brew upgrade mvd`
-updates it.
+`brew reinstall` with other options changes them; `brew upgrade` keeps them.
+Its log is `$(brew --prefix)/var/log/mvd.log`. `brew upgrade mvd` updates it.
 
 ## A new release
 
