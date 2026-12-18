@@ -1,8 +1,8 @@
 class Mvd < Formula
   desc "Small media server for your own movie and TV collection"
   homepage "https://potato.video"
-  url "https://github.com/potato-video/mvd/archive/refs/tags/v1.0.0.tar.gz"
-  sha256 "a5812bb4bd6a98b7a62b7d1fae816421d35f50c7495612b55fd479277da1e9a1"
+  url "https://github.com/potato-video/mvd/archive/refs/tags/v1.1.0.tar.gz"
+  sha256 "a893fcade293dace41bc127802375483d92759101ec30847476c8ef74b4a7978"
   license "MIT"
   head "https://github.com/potato-video/mvd.git", branch: "main"
 
@@ -24,10 +24,10 @@ class Mvd < Formula
 
   def caveats
     <<~EOS
-      mvd reads ~/.config/mvd/config.toml. Make one, then set video_dir and
-      your TMDB key in it:
-        mkdir -p ~/.config/mvd
-        mvd setup config > ~/.config/mvd/config.toml
+      Set mvd up (where your videos are, and a TMDB key):
+        mvd init
+      Then start it, now and at login:
+        brew services start mvd
     EOS
   end
 
